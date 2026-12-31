@@ -131,11 +131,6 @@ h1{font-family:var(--serif);font-weight:560;font-size:clamp(52px,8.4vw,118px);li
 .p-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .p-links a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--green);padding-bottom:2px;transition:color .25s}
 .p-links a:hover{color:var(--green)}
-#preview{position:fixed;z-index:60;width:300px;height:200px;border-radius:16px;pointer-events:none;overflow:hidden;opacity:0;transform:translate(-50%,-55%) rotate(-3deg) scale(.9);transition:opacity .3s,transform .45s var(--ease);box-shadow:0 30px 60px rgba(16,24,40,.28)}
-#preview.show{opacity:1;transform:translate(-50%,-55%) rotate(-2deg) scale(1)}
-#preview-inner{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:20px;color:#fff}
-#preview-inner b{font-family:var(--serif);font-size:30px;line-height:1.05;display:block}
-#preview-inner small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 
 /* trail */
 .trail{list-style:none}
@@ -199,7 +194,6 @@ footer .meta{color:#98a2b3}
   .trail li{grid-template-columns:1fr;gap:8px}
   .trail-tag{justify-self:start}
   .evidence-grid{grid-template-columns:1fr}
-  #preview{display:none}
   .skill-card{top:84px}
   .brand-text small{display:none}
 }
@@ -212,7 +206,7 @@ footer .meta{color:#98a2b3}
 }
 /* print = clean CV */
 @media print{
-  #topbar,#loader,#cursor,#progress,.marquee,.hero-btns,.verify-panel,#preview,footer .footer-actions{display:none!important}
+  #topbar,#loader,#cursor,#progress,.marquee,.hero-btns,.verify-panel,footer .footer-actions{display:none!important}
   body{background:#fff;font-size:13px}
   .hero{padding-top:24px}
   h1{font-size:40px}

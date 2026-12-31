@@ -80,19 +80,6 @@ function bindProjects(){
       }
       setTimeout(()=>{ if(window.ScrollTrigger) ScrollTrigger.refresh(); }, 650);
     });
-    /* floating preview */
-    if(finePointer && !reduced){
-      const prev = document.getElementById('preview');
-      const inner = document.getElementById('preview-inner');
-      const p = PROJECTS[+el.dataset.i];
-      head.addEventListener('pointerenter', ()=>{
-        inner.style.background = p.color;
-        inner.innerHTML = `<div><small>${p.tag}</small><b>${p.title}</b></div>`;
-        prev.classList.add('show');
-        cursorLabel(lang==='bn'?'খোলো':'Open');
-      });
-      head.addEventListener('pointerleave', ()=>{ prev.classList.remove('show'); cursorLabel(''); });
-    }
   });
 }
 function animateHeight(el, to){
@@ -111,8 +98,6 @@ function cursorLabel(t){
 if(finePointer && !reduced){
   let cx=innerWidth/2, cy=innerHeight/2, tx=cx, ty=cy;
   addEventListener('pointermove', e=>{ tx=e.clientX; ty=e.clientY;
-    const prev=document.getElementById('preview');
-    prev.style.left = e.clientX+'px'; prev.style.top = e.clientY+'px';
   });
   (function loop(){ cx+=(tx-cx)*.16; cy+=(ty-cy)*.16;
     cursor.style.left=cx+'px'; cursor.style.top=cy+'px';
