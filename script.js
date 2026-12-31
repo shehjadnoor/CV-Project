@@ -324,3 +324,13 @@ try{ const saved=localStorage.getItem('sn-lang'); if(saved==='bn') setLang('bn')
   /* never trap the visitor */
   setTimeout(()=>{ if(document.body.contains(el)){ el.classList.add('done'); intro(); setTimeout(()=>el.remove(),900);} }, 2600);
 })();
+
+/* live github stars: facts update themselves */
+fetch('https://api.github.com/users/shehjadnoor/repos?per_page=100')
+  .then(r=>r.ok?r.json():Promise.reject())
+  .then(repos=>{
+    const total=repos.reduce((sum,r)=>sum+(r.stargazers_count||0),0);
+    const el=document.getElementById('star-count');
+    if(el && total>0){ el.dataset.count=total; el.textContent=total; }
+  })
+  .catch(()=>{});
